@@ -5,11 +5,11 @@ plugins {
 
 dependencies {
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.20.0")
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
 }
 
 application {
-    mainClass.set("ip.ai.agent.MainKt")
+    mainClass.set("ip.logistics.ai.agent.MainKt")
 }
 
 kotlin {
