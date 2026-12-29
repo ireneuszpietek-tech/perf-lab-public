@@ -1,0 +1,29 @@
+{
+  "revision": "cf32b7c3d0ebc20a82b00b8467c204e5f9f9e32d",
+  "corpus": [
+    "docs/RUNBOOK.md",
+    "docs/architecture/adr/ADR-0010_Public_Private_Identifier_Pattern.md",
+    "docs/architecture/adr/ADR-0017_Time_Handling_Time_Zone_Strategy.md",
+    "docs/performance.md",
+    "domains/shipping/shipment/.ai/knowledge/domain.md",
+    "domains/shipping/shipment/.ai/knowledge/open-questions.md",
+    "domains/shipping/shipment/.ai/knowledge/system.md",
+    "domains/shipping/shipment/.ai/knowledge/verification.md",
+    "domains/shipping/shipment/adapters/inbound-web/src/main/kotlin/ip/logistics/shipping/parcel/adapter/inbound/web/controller/ParcelController.kt",
+    "domains/shipping/shipment/adapters/inbound-web/src/main/kotlin/ip/logistics/shipping/parcel/adapter/inbound/web/security/ParcelsDynamicAuth.kt",
+    "domains/shipping/shipment/adapters/inbound-web/src/main/kotlin/ip/logistics/shipping/parcel/adapter/inbound/web/security/ParcelsStaticAuth.kt",
+    "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentCommand.kt",
+    "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentHandler.kt",
+    "domains/shipping/shipment/libs/domain/src/main/kotlin/ip/logistics/parcel/domain/model/Shipment.kt",
+    "domains/shipping/shipment/readme.md",
+    "domains/shipping/shipment/services/shipment-service/src/main/kotlin/ip/logistics/shipping/shipment/service/command/ShipmentServiceApplication.kt",
+    "domains/shipping/shipment/services/shipment-service/src/main/resources/logback-spring.xml",
+    "platform-spring-boot/src/main/kotlin/ip/logistics/platform/security/SecurityCfg.kt"
+  ],
+  "characterBudget": 16000,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "repetitions": 3,
+  "timeoutSeconds": 60,
+  "linesPerChunk": 24
+}

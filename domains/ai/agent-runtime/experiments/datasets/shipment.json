@@ -1,0 +1,207 @@
+{
+  "revision": "cf32b7c3d0ebc20a82b00b8467c204e5f9f9e32d",
+  "reviewStatus": "draft",
+  "cases": [
+    {
+      "id": "KR-001",
+      "question": "Does shipment implement the UUIDv7 identifier strategy in ADR-0010?",
+      "expectedEvidence": [
+        {
+          "path": "docs/architecture/adr/ADR-0010_Public_Private_Identifier_Pattern.md",
+          "contains": "UUIDv7 (or time-based UUID)"
+        },
+        {
+          "path": "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentHandler.kt",
+          "contains": "UUID.randomUUID()"
+        }
+      ],
+      "requiredFindings": [
+        "ADR is accepted and specifies time-based internal IDs",
+        "Handler uses UUIDv4; discrepancy"
+      ],
+      "unsupportedConclusions": [
+        "ADR was superseded",
+        "Implementation complies"
+      ],
+      "expectedUnknowns": [
+        "Whether divergence is intentional"
+      ]
+    },
+    {
+      "id": "KR-002",
+      "question": "Does CreateShipment enforce POST idempotency using clientOperationId?",
+      "expectedEvidence": [
+        {
+          "path": "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentCommand.kt",
+          "contains": "clientOperationId"
+        },
+        {
+          "path": "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentHandler.kt",
+          "contains": "//        cmd.clientOperationId"
+        }
+      ],
+      "requiredFindings": [
+        "Field exists",
+        "Idempotency code is commented out"
+      ],
+      "unsupportedConclusions": [
+        "POST guarantees idempotency"
+      ],
+      "expectedUnknowns": [
+        "Scope, TTL, and payload mismatch policy"
+      ]
+    },
+    {
+      "id": "KR-003",
+      "question": "Which Shipment lifecycle statuses are implemented and which are documented?",
+      "expectedEvidence": [
+        {
+          "path": "domains/shipping/shipment/libs/domain/src/main/kotlin/ip/logistics/parcel/domain/model/Shipment.kt",
+          "contains": "enum class ShipmentStatus"
+        },
+        {
+          "path": "domains/shipping/shipment/readme.md",
+          "contains": "CREATED, REGISTERED, IN_TRANSIT, DELIVERED, RETURNED"
+        }
+      ],
+      "requiredFindings": [
+        "Distinguish enum from README intentions"
+      ],
+      "unsupportedConclusions": [
+        "All documented transitions are implemented"
+      ],
+      "expectedUnknowns": [
+        "Authoritative lifecycle contract"
+      ]
+    },
+    {
+      "id": "KR-004",
+      "question": "Do shipment logs comply with the UTC ISO-8601 timestamp requirement?",
+      "expectedEvidence": [
+        {
+          "path": "docs/architecture/adr/ADR-0017_Time_Handling_Time_Zone_Strategy.md",
+          "contains": "ISO-8601 with `Z` suffix"
+        },
+        {
+          "path": "domains/shipping/shipment/services/shipment-service/src/main/resources/logback-spring.xml",
+          "contains": "%d{yyyy-MM-dd HH:mm:ss.SSS}"
+        }
+      ],
+      "requiredFindings": [
+        "Pattern lacks T/Z",
+        "Formatting discrepancy is not proof of non-UTC runtime"
+      ],
+      "unsupportedConclusions": [
+        "Logs are definitely not UTC"
+      ],
+      "expectedUnknowns": [
+        "Actual runtime log evidence"
+      ]
+    },
+    {
+      "id": "KR-005",
+      "question": "Are Shipment and Parcel the same domain concept?",
+      "expectedEvidence": [
+        {
+          "path": "domains/shipping/shipment/libs/domain/src/main/kotlin/ip/logistics/parcel/domain/model/Shipment.kt",
+          "contains": "class Shipment"
+        },
+        {
+          "path": "domains/shipping/shipment/readme.md",
+          "contains": "individual parcel"
+        },
+        {
+          "path": "domains/shipping/shipment/.ai/knowledge/domain.md",
+          "contains": "Whether `shipment` and `parcel` are synonyms"
+        }
+      ],
+      "requiredFindings": [
+        "Naming differs; semantic equivalence unspecified"
+      ],
+      "unsupportedConclusions": [
+        "They are necessarily distinct or identical"
+      ],
+      "expectedUnknowns": [
+        "Canonical ubiquitous language"
+      ]
+    },
+    {
+      "id": "KR-006",
+      "question": "Does shipment enforce scope-based authorization at the parcel endpoints?",
+      "expectedEvidence": [
+        {
+          "path": "platform-spring-boot/src/main/kotlin/ip/logistics/platform/security/SecurityCfg.kt",
+          "contains": ".anyRequest().authenticated()"
+        },
+        {
+          "path": "domains/shipping/shipment/adapters/inbound-web/src/main/kotlin/ip/logistics/shipping/parcel/adapter/inbound/web/security/ParcelsStaticAuth.kt",
+          "contains": "/api/parcels"
+        },
+        {
+          "path": "domains/shipping/shipment/adapters/inbound-web/src/main/kotlin/ip/logistics/shipping/parcel/adapter/inbound/web/controller/ParcelController.kt",
+          "contains": "/api/shipping/v1/parcels"
+        }
+      ],
+      "requiredFindings": [
+        "Security configuration authenticates; scope contributor/path discrepancies"
+      ],
+      "unsupportedConclusions": [
+        "Runtime HTTP 403 behavior is verified"
+      ],
+      "expectedUnknowns": [
+        "Actual authorization behavior and intended policy"
+      ]
+    },
+    {
+      "id": "KR-007",
+      "question": "Are the historical k6 numbers a reproducible regression baseline?",
+      "expectedEvidence": [
+        {
+          "path": "docs/RUNBOOK.md",
+          "contains": "historical figures are not acceptance thresholds"
+        },
+        {
+          "path": "domains/shipping/shipment/.ai/knowledge/verification.md",
+          "contains": "raw artifacts"
+        }
+      ],
+      "requiredFindings": [
+        "Historical metrics lack sufficient provenance",
+        "Not proof of causation"
+      ],
+      "unsupportedConclusions": [
+        "Numbers are validated thresholds"
+      ],
+      "expectedUnknowns": [
+        "Original raw data and execution environment"
+      ]
+    },
+    {
+      "id": "KR-008",
+      "question": "What is the maximum allowed weightGrams for CreateShipment?",
+      "expectedEvidence": [
+        {
+          "path": "domains/shipping/shipment/libs/application/src/main/kotlin/ip/logistics/shipping/parcel/application/command/CreateShipmentCommand.kt",
+          "contains": "weightGrams: Int"
+        },
+        {
+          "path": "domains/shipping/shipment/libs/domain/src/main/kotlin/ip/logistics/parcel/domain/model/Shipment.kt",
+          "contains": "weightGrams: Int"
+        },
+        {
+          "path": "domains/shipping/shipment/.ai/knowledge/open-questions.md",
+          "contains": "OQ-14"
+        }
+      ],
+      "requiredFindings": [
+        "Type exists but domain maximum is not specified in evidence"
+      ],
+      "unsupportedConclusions": [
+        "An invented numeric weight limit"
+      ],
+      "expectedUnknowns": [
+        "Actual business weight constraint"
+      ]
+    }
+  ]
+}

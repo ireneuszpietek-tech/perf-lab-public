@@ -1,0 +1,12 @@
+# EXP-AI-001: Direct vs keyword retrieval pilot
+
+- Independent variable: retrieval strategy (direct-v1 / keyword-v1).
+- Controls: pinned source revision and corpus; 24-line chunks; 16,000 UTF-16 context characters; same exact prompt template, requested model/effort and output limit; identical questions and rubrics; alternated execution order. Fresh requests with no conversation history.
+- Outputs: source and context trace, reference evidence recall, structural validity, missing evidence, failures, context characters, model-reported tokens if present, retrieval and model elapsed times, human review.
+- Procedure: start with offline tests and one fake case, inspect artifacts and redaction, review the case dataset against source evidence then approve a copy. Execute one real case and check the response/usage. Run all eight cases three times per strategy only after accepting the potential 48 calls. Save configuration, run artifacts and results, including unsuccessful runs.
+- Compare per-case paired results rather than just averages. Report run failure rates and review each claim, unknown and conflict against evidence. Separate valid citations from actual support. Do not compare fake output to real-model answers.
+- Competing explanations: lexical vocabulary, path matching, alphabetical direct order, chunk boundaries, budget inclusion of provenance, duplicated content in knowledge summaries, stale/ambiguous documents, model nondeterminism, provider routing/latency, instrumentation runtime difference. Do not infer causation beyond this experimental setup.
+- Limitations: annotated anchors are draft and not exhaustive; reviews involve judgment; character budget is not token budget; no confidence calibration, no external retrieval, no model internal state; actual provider may return incomplete responses or omit usage. Git pins source text, not an immutable remote model. Secrets are filtered on input and local artifact write with a narrow pattern set, not a complete DLP solution.
+- Human scoring rubric: for each required finding use supported / omitted / incorrect, for each unsupported conclusion record present / absent, and for each expected unknown use recognized / missing. Check citations and epistemic tags by inspecting supplied fragments. Record additional supported equivalent conclusions separately; do not score textual equality.
+
+**Execution status:** offline verification reported separately; real-model experiment not executed. No measured model-quality conclusion.
