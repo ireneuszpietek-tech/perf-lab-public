@@ -5,6 +5,7 @@ on:
     names: [ai-analyze]
 
 engine: copilot
+model: gpt-5-mini
 
 permissions:
   contents: read
@@ -17,6 +18,7 @@ tools:
 safe-outputs:
   add-comment:
     max: 1
+
 ---
 # ELS Requirements Analyst
 
